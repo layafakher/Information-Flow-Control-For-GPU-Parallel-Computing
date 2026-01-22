@@ -1,0 +1,99 @@
+==PROF== Connected to process 31408 (C:\Users\Laya\OneDrive\Desktop\Cudap\Final_Project.exe)
+==PROF== Profiling "AES_Encrypt_Tables" - 0: 0%....50%....100% - 9 passes
+==ERROR== The application returned an error code (3221225477).
+[31408] Final_Project.exe@127.0.0.1
+  AES_Encrypt_Tables(const unsigned char *, unsigned char *, unsigned int *, const unsigned int *, const unsigned int *, const unsigned int *, const unsigned int *, int *, int *, unsigned int) (1, 1, 1)x(32, 1, 1), Context 1, Stream 7, Device 0, CC 7.5
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ------------
+    Metric Name             Metric Unit Metric Value
+    ----------------------- ----------- ------------
+    DRAM Frequency                  Ghz         4.01
+    SM Frequency                    Ghz         1.34
+    Elapsed Cycles                cycle       26,268
+    Memory Throughput                 %         2.01
+    DRAM Throughput                   %         2.01
+    Duration                         us        19.52
+    L1/TEX Cache Throughput           %        10.99
+    L2 Cache Throughput               %         1.33
+    SM Active Cycles              cycle     2,601.31
+    Compute (SM) Throughput           %         1.35
+    ----------------------- ----------- ------------
+
+    OPT   This kernel grid is too small to fill the available resources on this device, resulting in only 0.1 full      
+          waves across all SMs. Look at Launch Statistics for more details.                                             
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                    32
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                      1
+    Registers Per Thread             register/thread              61
+    Shared Memory Configuration Size           Kbyte           65.54
+    Driver Shared Memory Per Block        byte/block               0
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block           35.84
+    # SMs                                         SM              16
+    Threads                                   thread              32
+    Uses Green Context                                             0
+    Waves Per SM                                                0.06
+    -------------------------------- --------------- ---------------
+
+    OPT   Est. Speedup: 93.75%                                                                                          
+          The grid for this launch is configured to execute only 1 blocks, which is less than the GPU's 16              
+          multiprocessors. This can underutilize some multiprocessors. If you do not intend to execute this kernel      
+          concurrently with other workloads, consider reducing the block size to have at least one block per            
+          multiprocessor or increase the size of the grid to fully utilize the available hardware resources. See the    
+          Hardware Model (https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#metrics-hw-model)            
+          description for more details on launch configurations.                                                        
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block           32
+    Block Limit Shared Mem                block            1
+    Block Limit Warps                     block           32
+    Theoretical Active Warps per SM        warp            1
+    Theoretical Occupancy                     %         3.12
+    Achieved Occupancy                        %         1.49
+    Achieved Active Warps Per SM           warp         0.48
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 87.5%                                                                                     
+          The 1.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 8. This kernel's theoretical occupancy (12.5%) is limited by the required amount of       
+          shared memory.                                                                                                
+
+    Section: GPU and Memory Workload Distribution
+    -------------------------- ----------- ------------
+    Metric Name                Metric Unit Metric Value
+    -------------------------- ----------- ------------
+    Average DRAM Active Cycles       cycle        1,577
+    Total DRAM Elapsed Cycles        cycle      313,344
+    Average L1 Active Cycles         cycle     2,601.31
+    Total L1 Elapsed Cycles          cycle      339,904
+    Average L2 Active Cycles         cycle     6,682.88
+    Total L2 Elapsed Cycles          cycle      199,032
+    Average SM Active Cycles         cycle     2,601.31
+    Total SM Elapsed Cycles          cycle      339,904
+    Average SMSP Active Cycles       cycle       650.05
+    Total SMSP Elapsed Cycles        cycle    1,359,616
+    -------------------------- ----------- ------------
+
+    OPT   Est. Speedup: 11.48%                                                                                          
+          One or more SMs have a much lower number of active cycles than the average number of active cycles. Maximum   
+          instance value is 93.75% above the average, while the minimum instance value is 100.00% below the average.    
+    ----- --------------------------------------------------------------------------------------------------------------
+    OPT   Est. Speedup: 11.48%                                                                                          
+          One or more L1 Slices have a much lower number of active cycles than the average number of active cycles.     
+          Maximum instance value is 93.75% above the average, while the minimum instance value is 100.00% below the     
+          average.                                                                                                      
+    ----- --------------------------------------------------------------------------------------------------------------
+    OPT   Est. Speedup: 20.48%                                                                                          
+          One or more L2 Slices have a much higher number of active cycles than the average number of active cycles.    
+          Maximum instance value is 76.25% above the average, while the minimum instance value is 69.52% below the      
+          average.                                                                                                      
+

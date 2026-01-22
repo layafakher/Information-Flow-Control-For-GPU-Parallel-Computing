@@ -1,0 +1,107 @@
+==PROF== Connected to process 30336 (C:\Users\Laya\OneDrive\Desktop\Cudap\Final_Project.exe)
+==PROF== Profiling "AES_Encrypt_Tables" - 0: 0%....50%....100% - 9 passes
+==ERROR== The application returned an error code (3221225477).
+[30336] Final_Project.exe@127.0.0.1
+  AES_Encrypt_Tables(const unsigned char *, unsigned char *, unsigned int *, const unsigned int *, const unsigned int *, const unsigned int *, const unsigned int *, int *, int *, unsigned int) (1, 1, 1)x(32, 1, 1), Context 1, Stream 7, Device 0, CC 7.5
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ------------
+    Metric Name             Metric Unit Metric Value
+    ----------------------- ----------- ------------
+    DRAM Frequency                  Ghz         4.91
+    SM Frequency                    Ghz         1.34
+    Elapsed Cycles                cycle       10,031
+    Memory Throughput                 %         1.47
+    DRAM Throughput                   %         1.47
+    Duration                         us         7.46
+    L1/TEX Cache Throughput           %         0.58
+    L2 Cache Throughput               %         0.99
+    SM Active Cycles              cycle        1,873
+    Compute (SM) Throughput           %         1.00
+    ----------------------- ----------- ------------
+
+    OPT   This kernel grid is too small to fill the available resources on this device, resulting in only 0.0 full      
+          waves across all SMs. Look at Launch Statistics for more details.                                             
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                    32
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                      1
+    Registers Per Thread             register/thread              35
+    Shared Memory Configuration Size           Kbyte           32.77
+    Driver Shared Memory Per Block        byte/block               0
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM              16
+    Threads                                   thread              32
+    Uses Green Context                                             0
+    Waves Per SM                                                0.00
+    -------------------------------- --------------- ---------------
+
+    OPT   Est. Speedup: 93.75%                                                                                          
+          The grid for this launch is configured to execute only 1 blocks, which is less than the GPU's 16              
+          multiprocessors. This can underutilize some multiprocessors. If you do not intend to execute this kernel      
+          concurrently with other workloads, consider reducing the block size to have at least one block per            
+          multiprocessor or increase the size of the grid to fully utilize the available hardware resources. See the    
+          Hardware Model (https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#metrics-hw-model)            
+          description for more details on launch configurations.                                                        
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block           48
+    Block Limit Shared Mem                block           16
+    Block Limit Warps                     block           32
+    Theoretical Active Warps per SM        warp           16
+    Theoretical Occupancy                     %           50
+    Achieved Occupancy                        %         0.90
+    Achieved Active Warps Per SM           warp         0.29
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 98.21%                                                                                    
+          The difference between calculated theoretical (50.0%) and measured achieved occupancy (0.9%) can be the       
+          result of warp scheduling overheads or workload imbalances during the kernel execution. Load imbalances can   
+          occur between warps within a block as well as across blocks of the same kernel. See the CUDA Best Practices   
+          Guide (https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#occupancy) for more details on     
+          optimizing occupancy.                                                                                         
+    ----- --------------------------------------------------------------------------------------------------------------
+    OPT   Est. Local Speedup: 50%                                                                                       
+          The 4.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 8. This kernel's theoretical occupancy (50.0%) is limited by the number of blocks that    
+          can fit on the SM. This kernel's theoretical occupancy (50.0%) is limited by the required amount of shared    
+          memory.                                                                                                       
+
+    Section: GPU and Memory Workload Distribution
+    -------------------------- ----------- ------------
+    Metric Name                Metric Unit Metric Value
+    -------------------------- ----------- ------------
+    Average DRAM Active Cycles       cycle          537
+    Total DRAM Elapsed Cycles        cycle      146,432
+    Average L1 Active Cycles         cycle        1,873
+    Total L1 Elapsed Cycles          cycle      158,552
+    Average L2 Active Cycles         cycle     1,336.62
+    Total L2 Elapsed Cycles          cycle       76,056
+    Average SM Active Cycles         cycle        1,873
+    Total SM Elapsed Cycles          cycle      158,552
+    Average SMSP Active Cycles       cycle       467.97
+    Total SMSP Elapsed Cycles        cycle      634,208
+    -------------------------- ----------- ------------
+
+    OPT   Est. Speedup: 17.72%                                                                                          
+          One or more SMs have a much lower number of active cycles than the average number of active cycles. Maximum   
+          instance value is 93.75% above the average, while the minimum instance value is 100.00% below the average.    
+    ----- --------------------------------------------------------------------------------------------------------------
+    OPT   Est. Speedup: 17.72%                                                                                          
+          One or more L1 Slices have a much lower number of active cycles than the average number of active cycles.     
+          Maximum instance value is 93.75% above the average, while the minimum instance value is 100.00% below the     
+          average.                                                                                                      
+    ----- --------------------------------------------------------------------------------------------------------------
+    OPT   Est. Speedup: 7.309%                                                                                          
+          One or more L2 Slices have a much higher number of active cycles than the average number of active cycles.    
+          Maximum instance value is 51.99% above the average, while the minimum instance value is 37.60% below the      
+          average.                                                                                                      
+

@@ -1,0 +1,93 @@
+==PROF== Connected to process 9488 (C:\Users\Laya\OneDrive\Desktop\Cudap\Final_Project.exe)
+==PROF== Profiling "AES_Encrypt_Tables" - 0: 0%....50%....100% - 9 passes
+==ERROR== The application returned an error code (3221225477).
+[9488] Final_Project.exe@127.0.0.1
+  AES_Encrypt_Tables(const unsigned char *, unsigned char *, unsigned int *, const unsigned int *, const unsigned int *, const unsigned int *, const unsigned int *, int *, int *, unsigned int) (1, 1, 1)x(32, 1, 1), Context 1, Stream 7, Device 0, CC 7.5
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ------------
+    Metric Name             Metric Unit Metric Value
+    ----------------------- ----------- ------------
+    DRAM Frequency                  Ghz         1.69
+    SM Frequency                    Ghz         1.35
+    Elapsed Cycles                cycle       27,718
+    Memory Throughput                 %         4.59
+    DRAM Throughput                   %         1.45
+    Duration                         us        20.58
+    L1/TEX Cache Throughput           %         2.23
+    L2 Cache Throughput               %         4.59
+    SM Active Cycles              cycle       491.12
+    Compute (SM) Throughput           %         1.09
+    ----------------------- ----------- ------------
+
+    OPT   This kernel grid is too small to fill the available resources on this device, resulting in only 0.0 full      
+          waves across all SMs. Look at Launch Statistics for more details.                                             
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                    32
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                      1
+    Registers Per Thread             register/thread              35
+    Shared Memory Configuration Size           Kbyte           32.77
+    Driver Shared Memory Per Block        byte/block               0
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block        byte/block               0
+    # SMs                                         SM              16
+    Threads                                   thread              32
+    Uses Green Context                                             0
+    Waves Per SM                                                0.00
+    -------------------------------- --------------- ---------------
+
+    OPT   Est. Speedup: 93.75%                                                                                          
+          The grid for this launch is configured to execute only 1 blocks, which is less than the GPU's 16              
+          multiprocessors. This can underutilize some multiprocessors. If you do not intend to execute this kernel      
+          concurrently with other workloads, consider reducing the block size to have at least one block per            
+          multiprocessor or increase the size of the grid to fully utilize the available hardware resources. See the    
+          Hardware Model (https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html#metrics-hw-model)            
+          description for more details on launch configurations.                                                        
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block           48
+    Block Limit Shared Mem                block           16
+    Block Limit Warps                     block           32
+    Theoretical Active Warps per SM        warp           16
+    Theoretical Occupancy                     %           50
+    Achieved Occupancy                        %         3.18
+    Achieved Active Warps Per SM           warp         1.02
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 93.65%                                                                                    
+          The difference between calculated theoretical (50.0%) and measured achieved occupancy (3.2%) can be the       
+          result of warp scheduling overheads or workload imbalances during the kernel execution. Load imbalances can   
+          occur between warps within a block as well as across blocks of the same kernel. See the CUDA Best Practices   
+          Guide (https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#occupancy) for more details on     
+          optimizing occupancy.                                                                                         
+    ----- --------------------------------------------------------------------------------------------------------------
+    OPT   Est. Local Speedup: 50%                                                                                       
+          The 4.00 theoretical warps per scheduler this kernel can issue according to its occupancy are below the       
+          hardware maximum of 8. This kernel's theoretical occupancy (50.0%) is limited by the number of blocks that    
+          can fit on the SM. This kernel's theoretical occupancy (50.0%) is limited by the required amount of shared    
+          memory.                                                                                                       
+
+    Section: GPU and Memory Workload Distribution
+    -------------------------- ----------- ------------
+    Metric Name                Metric Unit Metric Value
+    -------------------------- ----------- ------------
+    Average DRAM Active Cycles       cycle          505
+    Total DRAM Elapsed Cycles        cycle      139,264
+    Average L1 Active Cycles         cycle       491.12
+    Total L1 Elapsed Cycles          cycle      148,272
+    Average L2 Active Cycles         cycle     1,231.38
+    Total L2 Elapsed Cycles          cycle      210,368
+    Average SM Active Cycles         cycle       491.12
+    Total SM Elapsed Cycles          cycle      148,272
+    Average SMSP Active Cycles       cycle       122.50
+    Total SMSP Elapsed Cycles        cycle      593,088
+    -------------------------- ----------- ------------
+
